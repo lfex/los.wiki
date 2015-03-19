@@ -25,6 +25,8 @@ How would we do this in LFE?
   ((`#(rectangle #(length ,l) #(width ,w)))
     (* l w)))
 
-(area #(triangle #(base 2) #(height 4)))
-(area #(rectangle #(length 2) #(width 4)))
+> (area #(triangle #(base 2) #(height 4)))
+4.0
+> (area #(rectangle #(length 2) #(width 4)))
+8
 ```
