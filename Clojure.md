@@ -73,3 +73,23 @@ There are no such macros in LFE, but as stated above, the problem almost doesn't
 ```
 
 This may seem like a bit of pedantic code juggling, but it does separate dispatch from implementation (if not from data).
+
+The Clojure Cookbook then goes on to pose the problem scenario of needed to new geometric functions. For instance, what would we do if we needed to add a ``perimeter`` function? There'd be more work spread across different parts of the code (this criticism is also applicable to the LFE version).
+
+Clojure solves this with *protocols* and *records*:
+
+```clojure
+(defprotocol Shape
+  (area [s])
+  (perimeter [s]))
+
+(defrecord Rectangle [length width]
+  Shape
+  (area [this] (* length width))
+  (perimeter [this] (+ (* 2 length) (* 2 width))))
+
+=> (->Rectangle 2 4)
+#user.Rectangle{: length 2, :width 4}
+=> (area (->Rectangle 2 4))
+8
+```
