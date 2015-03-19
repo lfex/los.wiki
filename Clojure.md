@@ -19,5 +19,12 @@ Using ``condp`` in Clojure:
 How would we do this in LFE?
 
 ```lisp
+(defun area
+  ((`#(triangle #(base ,b) #(height ,h)))
+    (* b h (/ 1 2)))
+  ((`#(rectangle #(length ,l) #(width ,w)))
+    (* l w)))
 
+(area #(triangle #(base 2) #(height 4)))
+(area #(rectangle #(length 2) #(width 4)))
 ```
