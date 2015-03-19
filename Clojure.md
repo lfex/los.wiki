@@ -30,3 +30,46 @@ How would we do this in LFE?
 > (area #(rectangle #(length 2) #(width 4)))
 8
 ```
+
+The criticism of the Clojure form of this (from the Cookbook) is that the function closely ties the dispatch functionality with the individual implementation of a shape's area. This is perhaps a bit less true of LFE: the pattern matching on function heads separates the code into distinct, non-mixed parts of the function; they share no function scope.
+
+If you want to separate dispatch from implementation, you can use the Clojure ``defmulti`` and ``defmethod`` macros:
+
+```clojure
+(defmulti area
+  :type)
+
+(defmethod area :rectangle [shape]
+  (* (:length shape) (:width shape)))
+
+(defmethod area :circle [shape]
+  (* (. Math PI) (:radius shape) (:radius shape)))
+
+=> (area {:type :rectangle :length 2 :width 4})
+8
+=> (area {:type :circle :radius 1})
+3.141592653589793
+```
+
+There are no such macros in LFE, but as stated above, the problem almost doesn't exist in LFE. If we wanted to separate these out into distinct bits of code, we could do this:
+
+```lisp
+(defun area
+  ((`#(circle #(radius ,r)))
+    (circ-area r))
+  ((`#(rectangle #(length ,l) #(width ,w)))
+    (rect-area l w)))
+
+(defun circ-area (r)
+  (* (math:pi) r r))
+
+(defun rect-area (l w)
+  (* l w))
+
+> (area #(rectangle #(length 2) #(width 4)))
+8
+> (area #(circle #(radius 1)))
+3.141592653589793
+```
+
+This may seem like a bit of pedantic code juggling, but it does separate dispatch from implementation (if not from data).
