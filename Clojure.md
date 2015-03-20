@@ -93,3 +93,13 @@ Clojure solves this with *protocols* and *records*:
 => (area (->Rectangle 2 4))
 8
 ```
+
+This is, in fact, *somewhat* similar to what LFE offers in its Erlang record implementation: you define a record with ``defrecord`` which then not only creates a data structure but also a series of functions which are used to work with the record.
+
+What this accomplishes in Clojure is the following:
+ * a contract or interface (the protocol)
+ * a set of related implementations grouped together (the record)
+
+Here's what we'd need in LFE to duplicate the functionality of Clojure code above:
+ * an interface macro (does it need to have the full weight of an LFE record? iow, does it need to generate the suite of getter/setter functions?)
+ * a macro for grouping
